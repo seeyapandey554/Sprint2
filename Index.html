@@ -1,0 +1,131 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>ToDo Application</title> 
+ 
+    <style> 
+        body { 
+            font-family: Arial; 
+            background: #eef2f7; 
+            text-align: center; 
+            padding: 40px; 
+        } 
+ 
+        .container { 
+            background: white; 
+            width: 500px; 
+            margin: auto; 
+            padding: 25px; 
+            border-radius: 10px; 
+            box-shadow: 0 2px 10px #ccc; 
+        } 
+ 
+        input { 
+            padding: 10px; 
+            width: 60%; 
+        } 
+ 
+        button { 
+            padding: 9px; 
+            margin: 5px; 
+            cursor: pointer; 
+        } 
+ 
+        li { 
+            padding: 12px; 
+            list-style: none; 
+            border-bottom: 1px solid #ddd; 
+        } 
+ 
+        .completed { 
+            text-decoration: line-through; 
+            color: green; 
+        } 
+ 
+        #message { 
+            color: red; 
+        } 
+    </style> 
+</head> 
+ 
+<body> 
+ 
+<div class="container"> 
+ 
+    <h2>My ToDo Application</h2> 
+ 
+    <input type="text" 
+           id="taskInput" 
+           placeholder="Enter your task"> 
+ 
+    <button id="addTask" onclick="addTask()"> 
+        Add Task 
+    </button> 
+ 
+    <p id="message"></p> 
+ 
+    <h3>My Tasks</h3> 
+ 
+    <ul id="taskList"></ul> 
+ 
+</div> 
+ 
+<script> 
+ 
+function addTask() { 
+ 
+    let input = document.getElementById("taskInput"); 
+    let task = input.value.trim(); 
+ 
+    if (task === "") { 
+        document.getElementById("message").innerText = 
+            "Please enter a task"; 
+        return; 
+    } 
+ 
+    document.getElementById("message").innerText = ""; 
+ 
+    let li = document.createElement("li"); 
+ 
+    let span = document.createElement("span"); 
+    span.textContent = task; 
+    span.className = "taskName"; 
+ 
+    let complete = document.createElement("button"); 
+    complete.textContent = "Complete"; 
+    complete.className = "completeTask"; 
+ 
+    complete.onclick = function() { 
+        span.classList.toggle("completed"); 
+    }; 
+ 
+    let edit = document.createElement("button"); 
+    edit.textContent = "Edit"; 
+    edit.className = "editTask"; 
+ 
+    edit.onclick = function() { 
+        let updated = prompt("Edit task", span.textContent); 
+ 
+        if (updated !== null && updated.trim() !== "") { 
+            span.textContent = updated.trim(); 
+        } 
+    }; 
+ 
+    let remove = document.createElement("button"); 
+    remove.textContent = "Delete"; 
+    remove.className = "deleteTask"; 
+ 
+    remove.onclick = function() { 
+        li.remove(); 
+    }; 
+ 
+    li.appendChild(span); 
+    li.appendChild(complete); 
+    li.appendChild(edit); 
+li.appendChild(remove); 
+document.getElementById("taskList").appendChild(li); 
+input.value = ""; 
+} 
+</script> 
+</body> 
+</html>
